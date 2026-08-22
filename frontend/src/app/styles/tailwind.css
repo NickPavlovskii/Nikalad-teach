@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --color-brand-50: #f3efff;
+  --color-brand-400: #8b6cff;
+  --color-brand-500: #6d4aff;
+  --color-brand-600: #5b3de8;
+  --color-brand-700: #4b2fd0;
+  --color-surface: #f3f3f5;
+  --color-surface-card: #ffffff;
+  --blue: #5bb8f5;
+  --yellow: #fad71c;
+  --pink: #f07c7c;
+  --purple: #6d4aff;
+  --white: #ffffff;
+  --black: #1b1b1f;
+}
+
+:root {
+  --blue: #5bb8f5;
+  --yellow: #fad71c;
+  --pink: #f07c7c;
+  --purple: #6d4aff;
+  --white: #ffffff;
+  --black: #1b1b1f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--black);
+}

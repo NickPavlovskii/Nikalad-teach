@@ -1,0 +1,19 @@
+$brand: #6d4aff;
+$brand-strong: #5b3de8;
+$surface: #f3f3f5;
+$surface-card: #ffffff;
+$text: #1b1b1f;
+$text-muted: #6b6b75;
+$border: rgba(27, 27, 31, 0.08);
+$radius: 16px;
+$blue: #5bb8f5;
+$yellow: #fad71c;
+$pink: #f07c7c;
+$white: #ffffff;
+$black: #1b1b1f;
+
+@mixin card {
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $surface-card;
+}
