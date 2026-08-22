@@ -1,0 +1,55 @@
+---
+description: Frontend TypeScript/React coding standards for shared UI and components
+globs: frontend/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend code standards
+
+## Naming
+
+- Files and folders: **kebab-case with dashes** — `ui-chip.tsx`, `ui-chip.types.ts`, `home-hero/`.
+- React exports: PascalCase — `UiChip` (required by JSX).
+- Emotion / CSS labels and class tokens: dashes — `label: 'ui-chip'`, not `ChipRoot`.
+
+## No comments
+
+- Do not add `//` or `/* */` comments in code.
+- Exception: **JSDoc** on public APIs of global/`shared/ui` components.
+
+## Types, interfaces, constants
+
+- Extract types and interfaces into `*.types.ts`.
+- Extract constants into `*.constants.ts` (or a dedicated constants module).
+- Prefer TypeScript strictly: typed props, no `any`, explicit public types.
+
+## Global / shared UI
+
+```ts
+/**
+ * Chip label for tags and statuses.
+ */
+export function UiChip(...) {}
+```
+
+## Ternaries and computed values
+
+- Do not leave style/value ternaries inline in JSX or Emotion interpolations inside the component file.
+- Extract to a named function outside the component:
+
+```ts
+// ❌
+background: ${({ $tone }) =>
+  $tone === 'brand' ? 'rgba(139, 92, 246, 0.16)' : 'rgba(30, 41, 59, 0.8)'}
+
+// ✅
+function chipBackground(tone: UiChipTone): string {
+  return tone === 'brand' ? 'rgba(139, 92, 246, 0.16)' : 'rgba(30, 41, 59, 0.8)'
+}
+```
+
+## No computed helpers inside the component body
+
+- Do not define helper functions, memoized style builders, or derived mappers inside the React component.
+- Keep helpers in `*.styles.ts`, `*.lib.ts`, or module scope next to the component.
+- The component only receives props and returns JSX.
