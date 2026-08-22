@@ -1,0 +1,9 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dev-trainer-api
+
+app:
+  frontend-origin: ${FRONTEND_URL:http://localhost:5173}
