@@ -1,0 +1,67 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.stack {
+  flex-direction: row;
+}
+
+.horizontal-left {
+  flex-direction: row;
+  text-align: left;
+}
+
+.horizontal-right {
+  flex-direction: row-reverse;
+  text-align: right;
+  justify-content: flex-end;
+}
+
+.wrapper {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.icon {
+  width: 6.25em;
+  height: 6.25em;
+  color: #489ff0;
+  overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+.hoverScale:hover .icon {
+  transform: scale(1.08);
+}
+
+.title {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.description {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #5f5f68;
+
+  p {
+    margin: 0;
+  }
+
+  strong {
+    color: var(--black);
+    font-weight: 700;
+  }
+}
+
+.horizontal-right .description {
+  margin-left: auto;
+}

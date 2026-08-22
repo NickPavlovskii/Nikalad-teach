@@ -1,0 +1,101 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 1.4em 1.45em 1.3em;
+  border: 0;
+  border-radius: 1.35em;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tall {
+  height: 100%;
+  min-height: 22rem;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 22px 40px rgba(27, 27, 31, 0.12);
+}
+
+.blue {
+  background: var(--blue);
+}
+
+.yellow {
+  background: var(--yellow);
+}
+
+.pink {
+  background: var(--pink);
+}
+
+.purple {
+  background: var(--purple);
+}
+
+.kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.logoWrap {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: 0 0 1rem;
+  border-radius: 1.05rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(27, 27, 31, 0.1);
+}
+
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+.description {
+  margin: 0.7rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+.stats {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.inverted {
+  color: var(--white);
+}
