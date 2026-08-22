@@ -1,80 +1,64 @@
-# Dev Trainer
+# <img src="./frontend/public/images/niklad-logo-icon.png" alt="Niklad IT" width="48" height="48" /> Niklad IT
 
-Монорепозиторий: **React SPA** + два REST API с одним контрактом.
+Платформа для подготовки к IT-собеседованиям: вопросы, задачи, направления и трек обучения.
 
-| Слой | Технологии | Порт |
-| --- | --- | --- |
-| Frontend | React, TypeScript, FSD, PWA | 5173 |
-| PHP API | Laravel 13, только JSON | 8000 |
-| Java API | Spring Boot 3.5, только JSON | 8080 |
+**Prepare. Practice. Succeed.**
 
-## Как запустить PHP
+---
 
-На этой машине `php` и `composer` сейчас **не установлены**. Есть два пути.
+## Цель проекта
 
-### Вариант 1 — Docker (проще)
+Помочь кандидату уверенно дойти до оффера:
 
-Что нужно:
+- банк вопросов и задач по направлениям (Frontend, Backend, системный анализ) и стекам;
+- понятный путь подготовки (roadmap);
+- практика и разборы;
+- прогресс и аналитика (в развитии);
+- удобный веб и PWA — с телефона и с десктопа.
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) для Windows
-2. Запущенный Docker Engine (иконка кита в трее)
+---
 
-```bash
-docker compose up --build php
+## О монорепозитории
+
+Один продукт, три части. Фронт ходит в REST `/api`. Laravel и Spring отдают **один и тот же JSON-контракт** — бэкенд можно менять без переписывания UI.
+
+| Часть | Стек | Порт | Папка |
+| --- | --- | --- | --- |
+| Frontend | React, TypeScript, Vite, FSD, PWA | 5173 | `frontend/` |
+| PHP API | Laravel, только JSON | 8000 | `backend/` |
+| Java API | Spring Boot, только JSON | 8080 | `backend-java/` |
+
+Подробнее по фронту: [frontend/README.md](./frontend/README.md).
+
+---
+
+## Архитектура (кратко)
+
+### Frontend (FSD)
+
+```
+app → pages → widgets → features → entities → shared
 ```
 
-Проверка: [http://localhost:8000/api/health](http://localhost:8000/api/health)
+Импорт только вниз. UI-kit в `frontend/src/shared/ui`, реестр и auto-import — `ui-kit.manifest.ts`.
 
-Остановка: `Ctrl+C`, затем `docker compose down`.
+### Backend
 
-### Вариант 2 — PHP локально (Windows)
+- Только REST, без HTML-страниц.
+- Общие эндпоинты под `/api` (health, tracks, charts…).
+- CORS и origin фронта настраиваются на бэкенде.
 
-Что нужно:
+### Стили на фронте
 
-- **PHP 8.3+** с расширениями: `openssl`, `mbstring`, `pdo_sqlite`, `curl`, `fileinfo`, `zip`
-- **Composer**
+1. Tailwind — layout и базовая вёрстка  
+2. Sass modules — виджеты  
+3. Emotion — точечные динамические стили (`UiChip`)
 
-Установка через winget (новый терминал после установки):
+---
 
-```powershell
-winget install --id PHP.PHP.8.3
-winget install --id Composer.Composer
-```
+## Быстрый старт
 
-Либо [Laravel Herd](https://herd.laravel.com) — PHP + Composer одной программой.
-
-Запуск:
-
-```powershell
-cd backend
-copy .env.example .env
-composer install
-php artisan key:generate
-php artisan serve --host=127.0.0.1 --port=8000
-```
-
-Если `php` не находится — закройте Cursor и откройте снова, чтобы подтянуть PATH.
-
-## Как запустить Java Spring
-
-Локально Java тоже не стоит. Через Docker:
-
-```bash
-docker compose up --build java
-```
-
-Проверка: [http://localhost:8080/api/health](http://localhost:8080/api/health)
-
-Если установлен JDK 21:
-
-```bash
-cd backend-java
-mvn spring-boot:run
-```
-
-Оба API можно держать одновременно: PHP на 8000, Spring на 8080.
-
-## Frontend
+### Frontend
 
 ```bash
 cd frontend
@@ -82,39 +66,67 @@ npm install
 npm run dev
 ```
 
-Какой бэкенд использовать — в `frontend/.env`:
+Откроется [http://localhost:5173](http://localhost:5173).
+
+Прокси API в `frontend/.env`:
 
 ```env
-# Laravel
-VITE_API_PROXY=http://localhost:8000
-
-# Spring
-# VITE_API_PROXY=http://localhost:8080
+VITE_API_PROXY=http://localhost:8000   # Laravel
+# VITE_API_PROXY=http://localhost:8080 # Spring
 ```
 
-После смены прокси перезапустите `npm run dev`.
+### Java API (Docker)
 
-## REST API (одинаковый контракт)
+```bash
+docker compose up --build java
+```
 
-Все ответы — JSON. HTML-страниц нет.
+Проверка: [http://localhost:8080/api/health](http://localhost:8080/api/health)
+
+Локально (JDK 21):
+
+```bash
+cd backend-java
+mvn spring-boot:run
+```
+
+### PHP API (Docker)
+
+```bash
+docker compose up --build php
+```
+
+Проверка: [http://localhost:8000/api/health](http://localhost:8000/api/health)
+
+Локально нужны PHP 8.3+ и Composer — см. детали в истории запусков / `backend/`.
+
+---
+
+## REST API (общий контракт)
+
+Все ответы — JSON.
 
 | Метод | URL | Ответ |
 | --- | --- | --- |
 | GET | `/api` | каталог эндпоинтов |
 | GET | `/api/health` | `{ status, service, backend }` |
-| GET | `/api/charts/progress` | серии Highcharts |
+| GET | `/api/charts/progress` | данные для графиков |
 | GET | `/api/tracks` | `{ data: Track[] }` |
 | GET | `/api/tracks/{id}` | `{ data: Track }` |
 | POST | `/api/tracks` | `201 { data: Track }` |
 | PUT | `/api/tracks/{id}` | `{ data: Track }` |
 | DELETE | `/api/tracks/{id}` | `204` |
 
-`backend` в health: `php-laravel` или `java-spring`.
+В `health` поле `backend`: `php-laravel` или `java-spring`.
 
-## Глобальные UI-компоненты
+---
 
-Реестр: `frontend/src/shared/ui/register.ts`
+## Структура репозитория
 
-```tsx
-import { UiButton, UiChip, UiPageShell } from '@/shared/ui'
+```
+├── frontend/        # React SPA (Niklad IT)
+├── backend/         # Laravel REST
+├── backend-java/    # Spring Boot REST
+├── docker-compose.yml
+└── README.md
 ```
