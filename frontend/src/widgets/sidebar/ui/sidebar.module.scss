@@ -1,0 +1,421 @@
+@use '../../../app/styles/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 100%;
+  gap: 1.25rem;
+  padding: 1.1rem 0.85rem 1.15rem;
+  background: #fff;
+  border-right: 1px solid $border;
+  overflow: hidden;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.open {
+  width: 280px;
+}
+
+.collapsed {
+  width: 88px;
+  align-items: center;
+}
+
+.brandRow {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem 0.95rem;
+  margin: 0 0 0.15rem;
+  border-bottom: 1px solid $border;
+}
+
+.collapsed .brandRow {
+  flex-direction: column;
+  padding-bottom: 0.85rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  color: $text;
+  text-decoration: none;
+}
+
+.brandLogoIcon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brandMark {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border-radius: 10px;
+  background: #0a0d14;
+}
+
+.brandMarkIcon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.brandCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.brandTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.brandNiklad {
+  color: #fff;
+}
+
+.brandIt {
+  color: #00a8ff;
+}
+
+.brandTagline {
+  font-size: 0.42rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.collapsed .brand {
+  flex: 0;
+  justify-content: center;
+}
+
+.collapse {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #5c5c68;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.2s ease;
+}
+
+.collapseIcon {
+  display: block;
+}
+
+.collapse:hover {
+  background: #f3f3f6;
+  color: $text;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(27, 27, 31, 0.22) transparent;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(27, 27, 31, 0.18);
+}
+
+.item,
+.group,
+.subItem {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 12px;
+  text-decoration: none;
+  color: $text;
+  background: transparent;
+  font: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+
+.item,
+.group {
+  padding: 0.55rem 0.7rem;
+}
+
+.item:hover,
+.group:hover,
+.subItem:hover {
+  background: #f6f4ff;
+}
+
+.active {
+  background: #f3eeff;
+  color: $brand;
+  font-weight: 600;
+}
+
+.group {
+  justify-content: space-between;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.folder {
+  display: flex;
+  flex-direction: column;
+}
+
+.folderExpanded {
+  padding: 0.25rem;
+  border-radius: 16px;
+  background: #f4f4f6;
+}
+
+.folderExpanded .group:hover {
+  background: transparent;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: #9a9aa3;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chevronClosed {
+  transform: rotate(180deg);
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.collapsed .folderExpanded {
+  padding: 0;
+  background: transparent;
+}
+
+.subItem {
+  padding: 0.52rem 0.65rem;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(27, 27, 31, 0.04);
+}
+
+.subItem span,
+.item span,
+.groupLabel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collapsed .subItem,
+.collapsed .item,
+.collapsed .group {
+  justify-content: center;
+  padding: 0.65rem;
+}
+
+.collapsed .subItem {
+  background: transparent;
+  box-shadow: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+.mobileClose {
+  display: none;
+}
+
+.sidebarFooter {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.telegramBtn,
+.registerBtn,
+.logoutBtn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.telegramBtn {
+  background: #229ed9;
+  color: #fff;
+}
+
+.telegramBtn:hover {
+  background: #1b8ec6;
+}
+
+.registerBtn {
+  background: $brand;
+  color: #fff;
+}
+
+.registerBtn:hover {
+  filter: brightness(0.95);
+}
+
+.logoutBtn {
+  background: #ef4444;
+  color: #fff;
+}
+
+.logoutBtn:hover {
+  background: #dc2626;
+}
+
+.collapsed .sidebarFooter {
+  gap: 0.5rem;
+}
+
+.collapsed .telegramBtn,
+.collapsed .registerBtn,
+.collapsed .logoutBtn {
+  min-height: 44px;
+  padding: 0.65rem;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 220;
+    width: min(88vw, 320px) !important;
+    max-width: none;
+    padding: 1rem 0.85rem 1.15rem;
+    transform: translateX(-105%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 16px 0 40px rgba(27, 27, 31, 0.12);
+    align-items: stretch;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    border: 0;
+    padding: 0;
+    background: rgba(17, 17, 22, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    cursor: pointer;
+  }
+
+  .backdrop[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .collapse {
+    display: none;
+  }
+
+  .mobileClose {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #5c5c68;
+    cursor: pointer;
+  }
+
+  .brandRow {
+    padding-bottom: 0.85rem;
+  }
+
+  .collapsed .groupLabel span,
+  .collapsed .item span,
+  .collapsed .subItem span {
+    display: inline !important;
+  }
+
+  .collapsed .item,
+  .collapsed .group,
+  .collapsed .subItem {
+    justify-content: flex-start;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .collapsed .subItem {
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(27, 27, 31, 0.04);
+  }
+}

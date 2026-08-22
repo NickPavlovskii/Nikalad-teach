@@ -1,0 +1,254 @@
+$banner-green: #2ecc71;
+$banner-green-dark: #0d1410;
+
+.section {
+  padding: 0.25rem 2rem 2.25rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  min-height: 16.5rem;
+  box-shadow: 0 18px 40px rgba(8, 18, 14, 0.22);
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 10, 8, 0.15) 0%,
+    rgba(5, 10, 8, 0.45) 38%,
+    rgba(5, 10, 8, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(100%, 62%);
+  min-height: 16.5rem;
+  margin-left: auto;
+  padding: 2rem 2.25rem 2rem 1rem;
+  box-sizing: border-box;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.titleLine {
+  display: inline-block;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid $banner-green;
+}
+
+.titleAccent {
+  color: $banner-green;
+}
+
+.lead {
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.features {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 36rem;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 0.85rem;
+}
+
+.feature:not(:last-child) {
+  margin-right: 0.85rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(46, 204, 113, 0.65);
+  border-radius: 0.4rem;
+  color: $banner-green;
+  background: rgba(8, 18, 14, 0.35);
+}
+
+.featureUiIcon {
+  display: block;
+}
+
+.featureLabel {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.55rem;
+  background: $banner-green;
+  color: $banner-green-dark;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cta:hover {
+  background: #36d67a;
+  transform: translateY(-1px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.ctaArrow {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .content {
+    width: 100%;
+    padding: 1.5rem 1.25rem 1.35rem 42%;
+  }
+
+  .features {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .feature:not(:last-child) {
+    margin-right: 0;
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .featureLabel {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    margin: 0 1rem 1rem;
+    padding: 0.85rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(27, 27, 31, 0.04);
+  }
+
+  .card {
+    min-height: auto;
+    border-radius: 0.85rem;
+    box-shadow: none;
+  }
+
+  .bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1024 / 431;
+    object-fit: cover;
+  }
+
+  .overlay {
+    display: none;
+  }
+
+  .content {
+    width: 100%;
+    min-height: 0;
+    margin-left: 0;
+    padding: 1rem 0 0;
+    background: transparent;
+  }
+
+  .title {
+    color: var(--black);
+    font-size: 1.25rem;
+  }
+
+  .titleLine {
+    border-bottom-color: $banner-green;
+  }
+
+  .titleAccent {
+    color: #1fa855;
+  }
+
+  .lead {
+    color: #5f5f68;
+    font-size: 0.88rem;
+  }
+
+  .featureLabel {
+    color: #3d3d45;
+  }
+
+  .featureIcon {
+    background: rgba(46, 204, 113, 0.08);
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    margin-inline: 0.75rem;
+  }
+
+  .content {
+    padding-top: 0.85rem;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
