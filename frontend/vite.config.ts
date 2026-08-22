@@ -8,7 +8,7 @@ import { uiKitAutoImports } from './src/shared/ui/kit/ui-kit.manifest.ts'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const apiProxy = env.VITE_API_PROXY || 'http://localhost:8000'
+  const apiProxy = env.VITE_API_PROXY || 'http://localhost:8080'
 
   return {
     plugins: [

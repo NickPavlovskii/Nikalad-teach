@@ -1,11 +1,11 @@
 ---
-description: FSD layers, REST API backends, and styling conventions for Dev Trainer
+description: FSD layers, REST API backend, and styling conventions for Niklad IT
 alwaysApply: true
 ---
 
-# Dev Trainer architecture
+# Niklad IT architecture
 
-Monorepo: `frontend/` (Vite + React), `backend/` (Laravel REST), `backend-java/` (Spring REST).
+Monorepo: `frontend/` (Vite + React), `backend-java/` (Spring REST).
 
 ## FSD
 
@@ -23,12 +23,11 @@ Layers, top to bottom: `app` → `pages` → `widgets` → `features` → `entit
 
 Shared UI files use kebab-case (`ui-chip.tsx`). Coding standards: `.cursor/rules/frontend-code.mdc`.
 
-## REST backends
+## REST backend
 
-PHP and Java expose the same JSON contract under `/api`. No HTML views.
+Spring exposes JSON under `/api`. No HTML views.
 
-- Laravel: `backend/routes/api.php`, `app/Http/Controllers/Api`
 - Spring: `backend-java/.../controller/ApiController.java`
-- Frontend proxy: `VITE_API_PROXY` (`:8000` Laravel, `:8080` Spring)
+- Frontend proxy: `VITE_API_PROXY` (`:8080`)
 
 Keep CORS origins in `FRONTEND_URL` / `app.frontend-origin`.

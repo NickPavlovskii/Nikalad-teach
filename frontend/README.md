@@ -15,7 +15,7 @@ React SPA для подготовки к IT-собеседованиям: бан
 - показать прогресс и слабые места (аналитика — в планах);
 - работать как PWA: удобно с телефона и десктопа.
 
-Фронтенд общается с REST API (`/api`). В монорепо один контракт для Laravel и Spring — переключение через `VITE_API_PROXY`.
+Фронтенд общается с REST API (`/api`) на Spring Boot. Прокси задаётся через `VITE_API_PROXY`.
 
 ---
 
@@ -52,7 +52,7 @@ shared/     → UI-kit, config, api, lib
 
 Публичный API слайса — `index.ts`. UI-kit регистрируется в `src/shared/ui/kit/ui-kit.manifest.ts` и подключается через auto-import (без ручного `import` в виджетах).
 
-Подробнее о монорепо и бэкендах — в корневом [README](../README.md).
+Подробнее о монорепо и бэкенде — в корневом [README](../README.md).
 
 ---
 
@@ -68,8 +68,7 @@ npm run dev
 Прокси API в `.env` (см. `.env.example`):
 
 ```env
-VITE_API_PROXY=http://localhost:8000   # Laravel
-# VITE_API_PROXY=http://localhost:8080 # Spring
+VITE_API_PROXY=http://localhost:8080
 ```
 
 | Скрипт | Назначение |
