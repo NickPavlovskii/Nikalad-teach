@@ -3,7 +3,7 @@ import { STROKE_SRC } from './stroke-assets'
 import type { UnderscoreStrokeProps } from './underscore-stroke.types'
 
 /**
- * Розовый scribble-подчёркивание (картинка из `/images/strokes/underscore.svg`).
+ * Розовый scribble-подчёркивание (картинка из `shared/icons/assets/strokes`).
  *
  * @param props.className — дополнительные CSS-классы
  *

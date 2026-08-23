@@ -1,7 +1,5 @@
-export const STROKE_SRC = {
-  exclamation: '/images/strokes/exclamation.svg',
-  underscore: '/images/strokes/underscore.svg',
-  title: '/images/strokes/title.svg',
-} as const
+import { STROKE_ICON_SRC } from '@/shared/icons'
+
+export const STROKE_SRC = STROKE_ICON_SRC
 
 export type StrokeName = keyof typeof STROKE_SRC

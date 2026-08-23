@@ -11,12 +11,14 @@ const iconSrc =
   'C:/Users/o_oni/.cursor/projects/c-projects-dev-trainer/assets/c__Users_o_oni_AppData_Roaming_Cursor_User_workspaceStorage_514ae75eb05ccea821fea6eeb2815965_images_photo_2026-08-22_17-32-44-d632e6e5-b2a9-43f3-8c0f-46f62387c515.png'
 
 const root = join(import.meta.dirname, '..')
+const brandDir = join(root, 'src/shared/icons/assets/brand')
 const imagesDir = join(root, 'public/images')
 const publicDir = join(root, 'public')
-const iconPath = join(imagesDir, 'niklad-logo-icon.png')
+const iconPath = join(brandDir, 'niklad-logo-icon.png')
 const fullPath = join(imagesDir, 'niklad-logo.png')
 
-mkdirSync(join(imagesDir, 'icons'), { recursive: true })
+mkdirSync(brandDir, { recursive: true })
+mkdirSync(imagesDir, { recursive: true })
 
 await sharp(fullSrc).png().toFile(fullPath)
 
@@ -25,7 +27,7 @@ await sharp(iconSrc)
   .png()
   .toFile(iconPath)
 
-await sharp(iconPath).resize(64, 64).png().toFile(join(imagesDir, 'icons/logo.png'))
+await sharp(iconPath).resize(64, 64).png().toFile(join(brandDir, 'logo.png'))
 
 const raster = [
   ['apple-touch-icon.png', 180],

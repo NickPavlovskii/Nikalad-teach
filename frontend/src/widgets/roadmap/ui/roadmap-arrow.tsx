@@ -1,6 +1,5 @@
+import { ROADMAP_ARROW_SRC } from '@/shared/icons'
 import styles from './roadmap-arrow.module.scss'
-
-const ROADMAP_ARROW_SRC = '/images/roadmap-arrow.svg'
 
 export function RoadmapArrow() {
   return (

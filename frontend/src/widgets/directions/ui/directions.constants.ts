@@ -1,3 +1,4 @@
+import { stackIconSrc } from '@/shared/icons'
 import type { DirectionsCard, DirectionsSlug } from './directions.types'
 
 export const DIRECTIONS_ROOT: DirectionsCard[] = [
@@ -9,7 +10,7 @@ export const DIRECTIONS_ROOT: DirectionsCard[] = [
     questions: '482 вопросов',
     hours: '26 ч разборов',
     tone: 'blue',
-    logo: '/images/stacks/frontend.svg',
+    logo: stackIconSrc('frontend'),
     to: '/directions/frontend',
   },
   {
@@ -20,7 +21,7 @@ export const DIRECTIONS_ROOT: DirectionsCard[] = [
     questions: '396 вопросов',
     hours: '31 ч разборов',
     tone: 'yellow',
-    logo: '/images/stacks/backend.svg',
+    logo: stackIconSrc('backend'),
     to: '/directions/backend',
   },
   {
@@ -31,7 +32,7 @@ export const DIRECTIONS_ROOT: DirectionsCard[] = [
     questions: '254 вопросов',
     hours: '19 ч разборов',
     tone: 'pink',
-    logo: '/images/stacks/analysis.svg',
+    logo: stackIconSrc('analysis'),
     to: '/directions/analysis',
   },
 ]
@@ -46,7 +47,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '168 вопросов',
       hours: '10 ч разборов',
       tone: 'yellow',
-      logo: '/images/stacks/javascript.svg',
+      logo: stackIconSrc('javascript'),
     },
     {
       id: 'typescript',
@@ -56,7 +57,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '112 вопросов',
       hours: '8 ч разборов',
       tone: 'blue',
-      logo: '/images/stacks/typescript.svg',
+      logo: stackIconSrc('typescript'),
     },
     {
       id: 'vue',
@@ -66,7 +67,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '128 вопросов',
       hours: '8 ч разборов',
       tone: 'blue',
-      logo: '/images/stacks/vue.png',
+      logo: stackIconSrc('vue'),
     },
     {
       id: 'react',
@@ -76,7 +77,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '214 вопросов',
       hours: '12 ч разборов',
       tone: 'yellow',
-      logo: '/images/stacks/react.svg',
+      logo: stackIconSrc('react'),
     },
     {
       id: 'angular',
@@ -86,7 +87,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '140 вопросов',
       hours: '6 ч разборов',
       tone: 'pink',
-      logo: '/images/stacks/angular.svg',
+      logo: stackIconSrc('angular'),
     },
   ],
   backend: [
@@ -98,7 +99,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '176 вопросов',
       hours: '13 ч разборов',
       tone: 'blue',
-      logo: '/images/stacks/java.svg',
+      logo: stackIconSrc('java'),
     },
     {
       id: 'go',
@@ -108,7 +109,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '98 вопросов',
       hours: '7 ч разборов',
       tone: 'yellow',
-      logo: '/images/stacks/go.svg',
+      logo: stackIconSrc('go'),
     },
     {
       id: 'php',
@@ -118,7 +119,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '122 вопросов',
       hours: '11 ч разборов',
       tone: 'pink',
-      logo: '/images/stacks/php.svg',
+      logo: stackIconSrc('php'),
     },
     {
       id: 'sql',
@@ -128,7 +129,7 @@ export const DIRECTIONS_STACKS: Partial<Record<DirectionsSlug, DirectionsCard[]>
       questions: '140 вопросов',
       hours: '9 ч разборов',
       tone: 'purple',
-      logo: '/images/stacks/sql.svg',
+      logo: stackIconSrc('sql'),
     },
   ],
 }

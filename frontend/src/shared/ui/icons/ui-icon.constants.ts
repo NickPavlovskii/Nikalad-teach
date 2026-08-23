@@ -28,9 +28,10 @@ export const ICON_NAMES = [
   'logout',
   'telegram',
   'code',
+  'arrow-right',
+  'spinner',
 ] as const
 
-/** Icons with fixed colors — rendered as `<img>`, not CSS mask. */
 export const ICON_IMAGE_NAMES = ['logo'] as const
 
 export type IconName = (typeof ICON_NAMES)[number]
