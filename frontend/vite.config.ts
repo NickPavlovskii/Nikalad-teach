@@ -23,8 +23,9 @@ export default defineConfig(({ mode }) => {
         dts: 'src/shared/types/auto-imports.d.ts',
       }),
       VitePWA({
+        disable: Boolean(process.env.STORYBOOK),
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192.png', 'pwa-512.png', 'images/niklad-logo.png', 'images/niklad-logo-icon.png'],
+        includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192.png', 'pwa-512.png', 'images/niklad-logo.png'],
         manifest: {
           name: 'Niklad It',
           short_name: 'Niklad It',

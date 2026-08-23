@@ -1,4 +1,4 @@
-import { BRAND_LOGO_ICON_SRC } from '@/shared/config/brand-assets'
+import { BRAND_LOGO_ICON_SRC, uiIconSrc } from '@/shared/icons'
 import type { IconName } from './ui-icon.constants'
 import { ICON_IMAGE_NAMES } from './ui-icon.constants'
 
@@ -6,7 +6,7 @@ export function iconSrc(name: IconName): string {
   if (name === 'logo') {
     return BRAND_LOGO_ICON_SRC
   }
-  return `/images/icons/${name}.svg`
+  return uiIconSrc(name)
 }
 
 export function isRasterIcon(name: IconName): boolean {

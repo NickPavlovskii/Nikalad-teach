@@ -82,9 +82,9 @@ export function Sidebar() {
   const mobileOpen = useAppSelector((state) => state.ui.mobileNavOpen)
   const dispatch = useAppDispatch()
   const location = useLocation()
-  const [learningOpen, setLearningOpen] = useState(true)
-  const [directionsOpen, setDirectionsOpen] = useState(true)
-  const [knowledgeOpen, setKnowledgeOpen] = useState(true)
+  const [learningOpen, setLearningOpen] = useState(false)
+  const [directionsOpen, setDirectionsOpen] = useState(false)
+  const [knowledgeOpen, setKnowledgeOpen] = useState(false)
 
   const labelsVisible = open || mobileOpen
 
@@ -170,11 +170,6 @@ export function Sidebar() {
           <a href="#profile" className={styles.item} onClick={closeMobile}>
             <UiIcon name="user" />
             {labelsVisible ? <span>Мой профиль</span> : null}
-          </a>
-
-          <a href="#settings" className={styles.item} onClick={closeMobile}>
-            <UiIcon name="cap" />
-            {labelsVisible ? <span>Настройки</span> : null}
           </a>
 
           <NavGroup

@@ -4,7 +4,7 @@ import styles from './ui-icon.module.scss'
 import type { UiIconProps } from './ui-icon.types'
 
 /**
- * Иконка из `/public/images/icons/{name}.svg` (CSS mask) или PNG для логотипа.
+ * Иконка из `shared/icons/assets/ui` (CSS mask) или PNG для логотипа.
  *
  * @param props.name — имя иконки (`'home'`, `'telegram'`, `'user'`…)
  * @param props.width — ширина (если не задано — дефолт из стилей)
@@ -52,8 +52,8 @@ export function UiIcon({
       className={cn('ui-icon', styles.icon, styles.mask, className)}
       style={{
         ...(hasExplicitSize ? { width: size!.width, height: size!.height } : undefined),
-        WebkitMaskImage: `url(${src})`,
-        maskImage: `url(${src})`,
+        WebkitMaskImage: `url("${src}")`,
+        maskImage: `url("${src}")`,
         ...style,
       }}
       {...props}

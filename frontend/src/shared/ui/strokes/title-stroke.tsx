@@ -3,7 +3,7 @@ import { STROKE_SRC } from './stroke-assets'
 import type { TitleStrokeProps } from './title-stroke.types'
 
 /**
- * Жёлтый scribble-штрих под выделенным словом (картинка из `/images/strokes/title.svg`).
+ * Жёлтый scribble-штрих под выделенным словом (картинка из `shared/icons/assets/strokes`).
  *
  * @param props.className — дополнительные CSS-классы
  *

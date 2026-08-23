@@ -3,7 +3,7 @@ import { STROKE_SRC } from './stroke-assets'
 import type { ExclamationStrokeProps } from './exclamation-stroke.types'
 
 /**
- * Жёлтый scribble-восклицательный знак (картинка из `/images/strokes/exclamation.svg`).
+ * Жёлтый scribble-восклицательный знак (картинка из `shared/icons/assets/strokes`).
  *
  * @param props.className — дополнительные CSS-классы
  *

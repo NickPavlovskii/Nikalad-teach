@@ -140,19 +140,8 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(27, 27, 31, 0.22) transparent;
   font-size: 0.875rem;
   line-height: 1.25;
-}
-
-.nav::-webkit-scrollbar {
-  width: 6px;
-}
-
-.nav::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(27, 27, 31, 0.18);
 }
 
 .item,

@@ -1,4 +1,4 @@
-# <img src="./public/images/niklad-logo-icon.png" alt="Niklad IT" width="48" height="48" /> Niklad IT — Frontend
+# <img src="./src/shared/icons/assets/brand/niklad-logo-icon.png" alt="Niklad IT" width="48" height="48" /> Niklad IT — Frontend
 
 React SPA для подготовки к IT-собеседованиям: банк вопросов, направления (Frontend / Backend / Системный анализ), практика и трек обучения.
 
@@ -28,6 +28,8 @@ React SPA для подготовки к IT-собеседованиям: бан
 | Состояние | Redux Toolkit (UI: sidebar, mobile menu) |
 | Роутинг | React Router |
 | PWA | vite-plugin-pwa |
+| UI docs | Storybook |
+| Тесты | Vitest + Testing Library |
 
 ---
 
@@ -76,7 +78,27 @@ VITE_API_PROXY=http://localhost:8080
 | `npm run dev` | разработка |
 | `npm run build` | production-сборка |
 | `npm run preview` | локальный просмотр сборки |
+| `npm run storybook` | Storybook UI-kit ([http://localhost:6006](http://localhost:6006)) |
+| `npm run build-storybook` | статическая сборка Storybook |
+| `npm run test` | unit-тесты глобальных `Ui*` |
+| `npm run test:watch` | тесты в watch-режиме |
+| `npm run test:ui` | тесты с coverage |
 | `npm run icons:logo` | пересборка логотипа / favicon / PWA-иконок |
+
+---
+
+## Storybook и тесты UI-kit
+
+Глобальные компоненты из `src/shared/ui` описаны в Storybook (docs + a11y) в стиле сайта: surface `#f3f3f5`, бренд `#6d4aff`.
+
+```bash
+npm run storybook
+npm run test
+```
+
+Stories и тесты лежат рядом с компонентами: `*.stories.tsx`, `*.test.tsx`.
+
+Описание всех unit-тестов и что они проверяют: [TESTS.md](./src/shared/ui/TESTS.md).
 
 ---
 
@@ -88,9 +110,10 @@ src/
   pages/        # Home, Direction, Bookmarks
   widgets/      # UI-блоки страниц
   shared/
+    icons/      # все иконки приложения (ui, stacks, strokes, brand)
     ui/         # дизайн-система (Ui*)
     config/     # env, бренд, mock-user
     api/        # axios-клиент
     lib/        # cn, hooks
-  public/images # логотипы, иконки, баннеры, strokes
+  public/images # баннеры, PWA-логотип (niklad-logo.png)
 ```
