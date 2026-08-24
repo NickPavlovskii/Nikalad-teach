@@ -6,7 +6,8 @@ addons.setConfig({
     base: 'light',
     brandTitle: 'Niklad IT UI',
     brandUrl: '/',
-    brandImage: '/brand/niklad-logo-icon.png',
+    // staticDirs: ../public → http://localhost:6006/storybook-brand.png
+    brandImage: '/storybook-brand.png',
     brandTarget: '_self',
     colorPrimary: '#6d4aff',
     colorSecondary: '#6d4aff',

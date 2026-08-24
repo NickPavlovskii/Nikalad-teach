@@ -18,10 +18,7 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
-  staticDirs: [
-    '../public',
-    { from: '../src/shared/icons/assets/brand', to: '/brand' },
-  ],
+  staticDirs: ['../public'],
   async viteFinal(config) {
     return mergeConfig(
       {
