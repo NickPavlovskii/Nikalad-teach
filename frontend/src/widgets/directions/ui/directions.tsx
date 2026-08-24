@@ -1,4 +1,4 @@
-import { DIRECTIONS_ROOT } from './directions.constants'
+import { DIRECTIONS, directionPath } from '@/entities/direction'
 import styles from './directions.module.scss'
 
 export function Directions() {
@@ -10,20 +10,20 @@ export function Directions() {
             Направления
           </h2>
         </div>
-        <UiMoreLink to="/#questions" className={styles.more}>
-          Все вопросы
+        <UiMoreLink to="/bank" className={styles.more}>
+          Банк вопросов
         </UiMoreLink>
       </div>
 
       <ul className={styles.list}>
-        {DIRECTIONS_ROOT.map((card) => (
-          <li key={card.id} className={styles.item}>
+        {DIRECTIONS.map((direction) => (
+          <li key={direction.slug} className={styles.item}>
             <UiDirectionCard
-              kicker={card.kicker}
-              title={card.title}
-              description={card.description}
-              tone={card.tone}
-              to={card.to}
+              kicker={direction.kicker}
+              title={direction.title}
+              description={direction.description}
+              tone={direction.tone}
+              to={directionPath(direction.slug)}
             />
           </li>
         ))}

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { DIRECTIONS_TITLES } from './directions.constants'
+import { DIRECTION_TITLES } from '@/entities/direction'
+import { stackPath } from '@/entities/stack'
 import styles from './directions.module.scss'
 import type { DirectionStacksProps } from './direction-stacks.types'
 
-export function DirectionStacks({ slug, cards }: DirectionStacksProps) {
+export function DirectionStacks({ directionSlug, stacks }: DirectionStacksProps) {
   return (
     <section className={styles.section} aria-labelledby="direction-stacks-title">
       <div className={styles.head}>
@@ -12,26 +13,26 @@ export function DirectionStacks({ slug, cards }: DirectionStacksProps) {
             ← Назад к направлениям
           </Link>
           <h2 id="direction-stacks-title" className={styles.title}>
-            {DIRECTIONS_TITLES[slug]}
+            {DIRECTION_TITLES[directionSlug]}
           </h2>
         </div>
-        <UiMoreLink to="/#questions" className={styles.more}>
-          Все вопросы
+        <UiMoreLink to="/bank" className={styles.more}>
+          Банк вопросов
         </UiMoreLink>
       </div>
 
       <ul className={styles.list}>
-        {cards.map((card) => (
-          <li key={card.id} className={styles.item}>
+        {stacks.map((stack) => (
+          <li key={stack.slug} className={styles.item}>
             <UiDirectionCard
-              kicker={card.kicker}
-              title={card.title}
-              description={card.description}
-              questions={card.questions}
-              tone={card.tone}
+              kicker={stack.kicker}
+              title={stack.title}
+              description={stack.description}
+              questions={stack.questionsLabel}
+              tone={stack.tone}
               size="tall"
-              logo={card.logo}
-              href="#questions"
+              logo={stack.logoSrc}
+              to={stackPath(directionSlug, stack.slug)}
             />
           </li>
         ))}

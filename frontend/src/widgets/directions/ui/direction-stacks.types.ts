@@ -1,6 +1,7 @@
-import type { DirectionsCard, DirectionsSlug } from './directions.types'
+import type { DirectionSlug } from '@/entities/direction'
+import type { Stack } from '@/entities/stack'
 
 export interface DirectionStacksProps {
-  slug: DirectionsSlug
-  cards: DirectionsCard[]
+  directionSlug: DirectionSlug
+  stacks: Stack[]
 }
