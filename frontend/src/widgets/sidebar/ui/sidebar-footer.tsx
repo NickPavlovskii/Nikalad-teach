@@ -1,9 +1,5 @@
 import { UiIcon } from '@/shared/ui/icons'
-import {
-  SIDEBAR_TELEGRAM_LABEL,
-  sidebarFooterLinks,
-  sidebarShowRegister,
-} from './sidebar.constants'
+import { SIDEBAR_TELEGRAM_LABEL, sidebarFooterLinks } from './sidebar.constants'
 import styles from './sidebar.module.scss'
 
 interface SidebarFooterProps {
@@ -24,18 +20,6 @@ export function SidebarFooter({ labelsVisible, onNavigate }: SidebarFooterProps)
         <UiIcon name="telegram" width={18} height={18} />
         {labelsVisible ? <span>{SIDEBAR_TELEGRAM_LABEL}</span> : null}
       </a>
-
-      {sidebarShowRegister ? (
-        <a href={sidebarFooterLinks.register} className={styles.registerBtn} onClick={onNavigate}>
-          <UiIcon name="user" width={18} height={18} />
-          {labelsVisible ? <span>Зарегистрироваться</span> : null}
-        </a>
-      ) : (
-        <button type="button" className={styles.logoutBtn} onClick={onNavigate}>
-          <UiIcon name="logout" width={18} height={18} />
-          {labelsVisible ? <span>Выйти</span> : null}
-        </button>
-      )}
     </div>
   )
 }

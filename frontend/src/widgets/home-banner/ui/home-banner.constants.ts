@@ -19,8 +19,8 @@ export const BANNER_FEATURES: { id: string; icon: IconName; label: string }[] = 
     label: 'Практические задачи с разбором решений',
   },
   {
-    id: 'analytics',
-    icon: 'chart',
-    label: 'Аналитика прогресса и слабые темы',
+    id: 'companies',
+    icon: 'cap',
+    label: 'Вопросы по компаниям и формату собесов',
   },
 ]
