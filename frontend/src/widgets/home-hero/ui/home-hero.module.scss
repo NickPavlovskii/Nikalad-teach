@@ -84,7 +84,7 @@
   font-weight: 700;
   font-size: 1.18em;
   line-height: 1;
-  background: linear-gradient(135deg, #8b6cff 0%, #6d4aff 55%, #4b2fd0 100%);
+  background: $brand-text-gradient;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
