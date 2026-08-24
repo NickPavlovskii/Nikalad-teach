@@ -14,7 +14,10 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/shared/ui/testing/setup.ts'],
-    include: ['src/shared/ui/**/*.{test,spec}.{ts,tsx}'],
+    include: [
+      'src/shared/ui/**/*.{test,spec}.{ts,tsx}',
+      'src/entities/**/*.{test,spec}.{ts,tsx}',
+    ],
     css: true,
   },
 })
