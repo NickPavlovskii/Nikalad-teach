@@ -15,3 +15,13 @@ export interface SidebarNavGroupProps {
   onToggle: () => void
   children: ReactNode
 }
+
+export type SidebarNavLinkVariant = 'sub' | 'item'
+
+export interface SidebarNavLinkProps {
+  item: SidebarNavItem
+  sidebarOpen: boolean
+  onNavigate: () => void
+  variant: SidebarNavLinkVariant
+  matchEnd?: boolean
+}

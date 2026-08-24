@@ -1,26 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { closeMobileNav, toggleSidebar } from '@/app/store/ui-slice'
 import { useAppDispatch, useAppSelector } from '@/shared/lib/hooks'
 import { BRAND_LOGO_ICON_SRC } from '@/shared/config/brand-assets'
 import { env } from '@/shared/config/env'
-import {
-  SIDEBAR_DIRECTIONS,
-  SIDEBAR_KNOWLEDGE,
-  SIDEBAR_LEARNING,
-} from './sidebar.constants'
+import { SIDEBAR_DIRECTIONS, SIDEBAR_KNOWLEDGE, SIDEBAR_LEARNING } from './sidebar.constants'
 import { SidebarFooter } from './sidebar-footer'
+import { SidebarNavLink } from './sidebar-nav-link'
 import {
-  isSidebarRouteHref,
   sidebarChevronClass,
   sidebarCollapseIcon,
   sidebarCollapseLabel,
   sidebarFolderClass,
-  sidebarNavItemClass,
   sidebarRootClass,
 } from './sidebar.lib'
 import styles from './sidebar.module.scss'
-import type { SidebarNavGroupProps, SidebarNavItem } from './sidebar.types'
+import type { SidebarNavGroupProps } from './sidebar.types'
 
 function NavGroup({
   title,
@@ -51,32 +46,6 @@ function NavGroup({
   )
 }
 
-function SidebarSubLink({
-  item,
-  sidebarOpen,
-  onNavigate,
-}: {
-  item: SidebarNavItem
-  sidebarOpen: boolean
-  onNavigate: () => void
-}) {
-  if (isSidebarRouteHref(item.href)) {
-    return (
-      <Link to={item.href} className={styles.subItem} onClick={onNavigate}>
-        <UiIcon name={item.icon} />
-        {sidebarOpen ? <span>{item.label}</span> : null}
-      </Link>
-    )
-  }
-
-  return (
-    <a href={item.href} className={styles.subItem} onClick={onNavigate}>
-      <UiIcon name={item.icon} />
-      {sidebarOpen ? <span>{item.label}</span> : null}
-    </a>
-  )
-}
-
 export function Sidebar() {
   const open = useAppSelector((state) => state.ui.sidebarOpen)
   const mobileOpen = useAppSelector((state) => state.ui.mobileNavOpen)
@@ -89,7 +58,9 @@ export function Sidebar() {
   const labelsVisible = open || mobileOpen
 
   const closeMobile = () => {
-    if (mobileOpen) dispatch(closeMobileNav())
+    if (mobileOpen) {
+      dispatch(closeMobileNav())
+    }
   }
 
   useEffect(() => {
@@ -97,7 +68,9 @@ export function Sidebar() {
   }, [dispatch, location.pathname, location.hash])
 
   useEffect(() => {
-    if (!mobileOpen) return
+    if (!mobileOpen) {
+      return
+    }
 
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -157,20 +130,13 @@ export function Sidebar() {
         </div>
 
         <nav className={styles.nav} aria-label="Разделы">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) => sidebarNavItemClass(styles, isActive)}
-            onClick={closeMobile}
-          >
-            <UiIcon name="home" />
-            {labelsVisible ? <span>Главная</span> : null}
-          </NavLink>
-
-          <a href="#profile" className={styles.item} onClick={closeMobile}>
-            <UiIcon name="user" />
-            {labelsVisible ? <span>Мой профиль</span> : null}
-          </a>
+          <SidebarNavLink
+            item={{ href: '/', label: 'Главная', icon: 'home' }}
+            variant="item"
+            sidebarOpen={labelsVisible}
+            onNavigate={closeMobile}
+            matchEnd
+          />
 
           <NavGroup
             title="Направления"
@@ -180,9 +146,10 @@ export function Sidebar() {
             onToggle={() => setDirectionsOpen((value) => !value)}
           >
             {SIDEBAR_DIRECTIONS.map((item) => (
-              <SidebarSubLink
+              <SidebarNavLink
                 key={item.href}
                 item={item}
+                variant="sub"
                 sidebarOpen={labelsVisible}
                 onNavigate={closeMobile}
               />
@@ -197,9 +164,10 @@ export function Sidebar() {
             onToggle={() => setLearningOpen((value) => !value)}
           >
             {SIDEBAR_LEARNING.map((item) => (
-              <SidebarSubLink
+              <SidebarNavLink
                 key={item.href}
                 item={item}
+                variant="sub"
                 sidebarOpen={labelsVisible}
                 onNavigate={closeMobile}
               />
@@ -214,28 +182,15 @@ export function Sidebar() {
             onToggle={() => setKnowledgeOpen((value) => !value)}
           >
             {SIDEBAR_KNOWLEDGE.map((item) => (
-              <SidebarSubLink
+              <SidebarNavLink
                 key={item.href}
                 item={item}
+                variant="sub"
                 sidebarOpen={labelsVisible}
                 onNavigate={closeMobile}
               />
             ))}
           </NavGroup>
-
-          <a href="/#stats" className={styles.item} onClick={closeMobile}>
-            <UiIcon name="chart" />
-            {labelsVisible ? <span>Аналитика</span> : null}
-          </a>
-
-          <NavLink
-            to="/bookmarks"
-            className={({ isActive }) => sidebarNavItemClass(styles, isActive)}
-            onClick={closeMobile}
-          >
-            <UiIcon name="bookmark" />
-            {labelsVisible ? <span>Закладки</span> : null}
-          </NavLink>
         </nav>
 
         <SidebarFooter labelsVisible={labelsVisible} onNavigate={closeMobile} />

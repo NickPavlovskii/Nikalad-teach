@@ -271,9 +271,7 @@
   padding-top: 0.85rem;
 }
 
-.telegramBtn,
-.registerBtn,
-.logoutBtn {
+.telegramBtn {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
@@ -289,9 +287,6 @@
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-}
-
-.telegramBtn {
   background: #229ed9;
   color: #fff;
 }
@@ -300,31 +295,11 @@
   background: #1b8ec6;
 }
 
-.registerBtn {
-  background: $brand;
-  color: #fff;
-}
-
-.registerBtn:hover {
-  filter: brightness(0.95);
-}
-
-.logoutBtn {
-  background: #ef4444;
-  color: #fff;
-}
-
-.logoutBtn:hover {
-  background: #dc2626;
-}
-
 .collapsed .sidebarFooter {
   gap: 0.5rem;
 }
 
-.collapsed .telegramBtn,
-.collapsed .registerBtn,
-.collapsed .logoutBtn {
+.collapsed .telegramBtn {
   min-height: 44px;
   padding: 0.65rem;
 }

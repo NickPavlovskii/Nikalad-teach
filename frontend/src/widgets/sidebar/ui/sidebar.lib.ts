@@ -8,10 +8,7 @@ export function sidebarChevronClass(expanded: boolean): string {
   return `${styles.chevron} ${expanded ? '' : styles.chevronClosed}`
 }
 
-export function sidebarNavItemClass(
-  styles: Record<string, string>,
-  isActive: boolean,
-): string {
+export function sidebarNavItemClass(isActive: boolean): string {
   return isActive ? `${styles.item} ${styles.active}` : styles.item
 }
 
