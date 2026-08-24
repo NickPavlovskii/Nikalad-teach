@@ -1,0 +1,80 @@
+.questionBank {
+  padding: 1rem 2rem 3.5rem;
+}
+
+.head {
+  margin: 0 0 1.5rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.search {
+  grid-column: 1 / -1;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questionCard {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.companyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 1rem 2rem 3rem;
+}
+
+.companyCard {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 1rem;
+  background: #fff;
+  min-height: 8.5rem;
+}
+
+.contentList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 2rem 3rem;
+}
+
+.contentCard {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.contentMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
