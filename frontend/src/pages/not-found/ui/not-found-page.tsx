@@ -16,17 +16,18 @@ export function NotFoundPage() {
           <span className={styles.line}> точно найдётся!</span>
         </h1>
 
-        <div className={styles.digits} aria-hidden="true">
-          <span className={styles.digit}>4</span>
-          <span className={styles.digit}>0</span>
-          <span className={styles.digit}>4</span>
+        <div className={styles.hero}>
+          <div className={styles.digits} aria-hidden="true">
+            <span className={styles.digit}>4</span>
+            <span className={styles.digit}>0</span>
+            <span className={styles.digit}>4</span>
+          </div>
+          <div className={styles.groundShadow} aria-hidden="true" />
         </div>
 
-        <div className={styles.actions}>
-          <Link to="/" className={styles.primaryBtn}>
-            На главную
-          </Link>
-        </div>
+        <Link to="/" className={styles.primaryBtn}>
+          На главную
+        </Link>
       </div>
     </main>
   )
