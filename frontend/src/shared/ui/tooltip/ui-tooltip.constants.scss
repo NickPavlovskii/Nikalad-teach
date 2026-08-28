@@ -1,0 +1,17 @@
+@use '../../../app/styles/variables' as *;
+
+:root {
+  --tooltip-bg: #ffffff;
+  --tooltip-border: rgb(109 74 255 / 38%);
+  --tooltip-text: #{$text};
+  --tooltip-radius: 10px;
+  --tooltip-padding-x: 0.85rem;
+  --tooltip-padding-y: 0.55rem;
+  --tooltip-font-size: 0.875rem;
+  --tooltip-font-weight: 500;
+  --tooltip-offset: 0.75rem;
+  --tooltip-beak-size: 6px;
+  --tooltip-z-index: 400;
+  --tooltip-line-height: 1.25;
+  --tooltip-beak-rotate: 45deg;
+}

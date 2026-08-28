@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '@/shared/lib/cn'
 import { tooltipAnchorRect } from './ui-tooltip.lib'
+import { UI_TOOLTIP_INITIAL_POSITION, type UiTooltipPosition } from './ui-tooltip.constants'
 import styles from './ui-tooltip.module.scss'
 import type { UiTooltipActiveProps, UiTooltipProps } from './ui-tooltip.types'
 
 function UiTooltipActive({ label, children, className }: UiTooltipActiveProps) {
   const triggerRef = useRef<HTMLSpanElement>(null)
   const [open, setOpen] = useState(false)
-  const [position, setPosition] = useState({ top: 0, left: 0 })
+  const [position, setPosition] = useState<UiTooltipPosition>(UI_TOOLTIP_INITIAL_POSITION)
 
   const syncPosition = useCallback(() => {
     const trigger = triggerRef.current
@@ -70,6 +71,22 @@ function UiTooltipActive({ label, children, className }: UiTooltipActiveProps) {
   )
 }
 
+/**
+ * Tooltip с «хвостиком» слева. Показывается справа от trigger при hover и focus.
+ * Bubble рендерится через portal в `document.body`, чтобы не обрезался `overflow: hidden`.
+ *
+ * @param props.label — текст подсказки
+ * @param props.active — включить tooltip; при `false` возвращает только `children`
+ * @param props.children — элемент-триггер (кнопка, ссылка)
+ * @param props.className — класс на обёртку trigger
+ *
+ * @example
+ * ```tsx
+ * <UiTooltip label="Главная" active={menuCollapsed}>
+ *   <NavLink to="/"><UiIcon name="home" /></NavLink>
+ * </UiTooltip>
+ * ```
+ */
 export function UiTooltip({ label, active = true, children, className }: UiTooltipProps) {
   if (active) {
     return (

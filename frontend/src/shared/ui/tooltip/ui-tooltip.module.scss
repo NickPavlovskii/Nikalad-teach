@@ -6,7 +6,7 @@
 
 .bubble {
   position: fixed;
-  z-index: 400;
+  z-index: var(--tooltip-z-index);
   top: 0;
   left: 0;
   padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
@@ -16,7 +16,7 @@
   font-family: var(--font-sans);
   font-size: var(--tooltip-font-size);
   font-weight: var(--tooltip-font-weight);
-  line-height: 1.25;
+  line-height: var(--tooltip-line-height);
   color: var(--tooltip-text);
   white-space: nowrap;
   pointer-events: none;
@@ -32,6 +32,6 @@
     border-bottom: 1px solid var(--tooltip-border);
     border-left: 1px solid var(--tooltip-border);
     background: var(--tooltip-bg);
-    transform: translateY(-50%) rotate(45deg);
+    transform: translateY(-50%) rotate(var(--tooltip-beak-rotate));
   }
 }

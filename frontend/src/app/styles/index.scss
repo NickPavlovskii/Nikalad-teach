@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use '../../shared/ui/tooltip/ui-tooltip.constants.scss';
 @use 'scrollbar';
 
 $ease-out: cubic-bezier(0.22, 1, 0.36, 1);
