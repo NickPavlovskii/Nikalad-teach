@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
-import { env } from '@/shared/config/env'
 import { TitleStroke } from '@/shared/ui/strokes/title-stroke'
-import { NOT_FOUND_404_SRC } from './not-found-page.constants'
 import styles from './not-found-page.module.scss'
 
 export function NotFoundPage() {
@@ -18,27 +16,16 @@ export function NotFoundPage() {
           <span className={styles.line}> точно найдётся!</span>
         </h1>
 
-        <img
-          src={NOT_FOUND_404_SRC}
-          alt="404 — страница не найдена"
-          className={styles.image}
-          width={1024}
-          height={546}
-          decoding="async"
-        />
+        <div className={styles.digits} aria-hidden="true">
+          <span className={styles.digit}>4</span>
+          <span className={styles.digit}>0</span>
+          <span className={styles.digit}>4</span>
+        </div>
 
         <div className={styles.actions}>
           <Link to="/" className={styles.primaryBtn}>
             На главную
           </Link>
-          <a
-            href={env.telegramChannelUrl}
-            className={styles.secondaryBtn}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Telegram-канал
-          </a>
         </div>
       </div>
     </main>
