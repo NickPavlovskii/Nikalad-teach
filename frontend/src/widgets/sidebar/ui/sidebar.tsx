@@ -4,6 +4,7 @@ import { closeMobileNav, toggleSidebar } from '@/app/store/ui-slice'
 import { useAppDispatch, useAppSelector } from '@/shared/lib/hooks'
 import { BRAND_LOGO_ICON_SRC } from '@/shared/config/brand-assets'
 import { env } from '@/shared/config/env'
+import { UiTooltip } from '@/shared/ui/tooltip'
 import { SIDEBAR_DIRECTIONS, SIDEBAR_KNOWLEDGE, SIDEBAR_LEARNING } from './sidebar.constants'
 import { SidebarFooter } from './sidebar-footer'
 import { SidebarNavLink } from './sidebar-nav-link'
@@ -22,25 +23,28 @@ function NavGroup({
   icon,
   expanded,
   sidebarOpen,
+  tooltipActive,
   onToggle,
   children,
 }: SidebarNavGroupProps) {
   return (
     <div className={sidebarFolderClass(expanded)}>
-      <button type="button" className={styles.group} onClick={onToggle}>
-        <span className={styles.groupLabel}>
-          <UiIcon name={icon} />
-          {sidebarOpen ? <span>{title}</span> : null}
-        </span>
-        {sidebarOpen ? (
-          <UiIcon
-            name="chevron"
-            width={16}
-            height={16}
-            className={sidebarChevronClass(expanded)}
-          />
-        ) : null}
-      </button>
+      <UiTooltip label={title} active={tooltipActive}>
+        <button type="button" className={styles.group} onClick={onToggle}>
+          <span className={styles.groupLabel}>
+            <UiIcon name={icon} />
+            {sidebarOpen ? <span>{title}</span> : null}
+          </span>
+          {sidebarOpen ? (
+            <UiIcon
+              name="chevron"
+              width={16}
+              height={16}
+              className={sidebarChevronClass(expanded)}
+            />
+          ) : null}
+        </button>
+      </UiTooltip>
       {expanded ? <div className={styles.sub}>{children}</div> : null}
     </div>
   )
@@ -56,6 +60,7 @@ export function Sidebar() {
   const [knowledgeOpen, setKnowledgeOpen] = useState(false)
 
   const labelsVisible = open || mobileOpen
+  const tooltipActive = open === false && mobileOpen === false
 
   const closeMobile = () => {
     if (mobileOpen) {
@@ -134,6 +139,7 @@ export function Sidebar() {
             item={{ href: '/', label: 'Главная', icon: 'home' }}
             variant="item"
             sidebarOpen={labelsVisible}
+            tooltipActive={tooltipActive}
             onNavigate={closeMobile}
             matchEnd
           />
@@ -143,6 +149,7 @@ export function Sidebar() {
             icon="pointer"
             expanded={directionsOpen}
             sidebarOpen={labelsVisible}
+            tooltipActive={tooltipActive}
             onToggle={() => setDirectionsOpen((value) => !value)}
           >
             {SIDEBAR_DIRECTIONS.map((item) => (
@@ -151,6 +158,7 @@ export function Sidebar() {
                 item={item}
                 variant="sub"
                 sidebarOpen={labelsVisible}
+                tooltipActive={tooltipActive}
                 onNavigate={closeMobile}
               />
             ))}
@@ -161,6 +169,7 @@ export function Sidebar() {
             icon="book"
             expanded={learningOpen}
             sidebarOpen={labelsVisible}
+            tooltipActive={tooltipActive}
             onToggle={() => setLearningOpen((value) => !value)}
           >
             {SIDEBAR_LEARNING.map((item) => (
@@ -169,6 +178,7 @@ export function Sidebar() {
                 item={item}
                 variant="sub"
                 sidebarOpen={labelsVisible}
+                tooltipActive={tooltipActive}
                 onNavigate={closeMobile}
               />
             ))}
@@ -179,6 +189,7 @@ export function Sidebar() {
             icon="knowledge"
             expanded={knowledgeOpen}
             sidebarOpen={labelsVisible}
+            tooltipActive={tooltipActive}
             onToggle={() => setKnowledgeOpen((value) => !value)}
           >
             {SIDEBAR_KNOWLEDGE.map((item) => (
@@ -187,13 +198,18 @@ export function Sidebar() {
                 item={item}
                 variant="sub"
                 sidebarOpen={labelsVisible}
+                tooltipActive={tooltipActive}
                 onNavigate={closeMobile}
               />
             ))}
           </NavGroup>
         </nav>
 
-        <SidebarFooter labelsVisible={labelsVisible} onNavigate={closeMobile} />
+        <SidebarFooter
+          labelsVisible={labelsVisible}
+          tooltipActive={tooltipActive}
+          onNavigate={closeMobile}
+        />
       </aside>
     </>
   )
